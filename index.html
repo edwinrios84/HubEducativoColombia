@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hub Educativo Colombia</title>
+
+    <!-- =========================================================================
+         PROYECTO  : Hub Educativo Colombia - SPA (Single Page Application)
+         AUTORES   : Diana Zapata Ortega, Yuliana Chica Correa,
+                     Samuel Zapata Valcarcel, Edwin Rios Sanchez
+         DESCRIPCIÓN: Página principal que sirve como contenedor de la SPA.
+                      Toda la navegación ocurre sin recargar la página.
+         FECHA     : Marzo 2026
+    ========================================================================= -->
+
+    <!-- Hoja de estilos principal -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <!-- =====================================================================
+         ENCABEZADO PRINCIPAL
+         Contiene el logo/título y la barra de navegación SPA.
+         Los enlaces usan el atributo data-ruta para el enrutador.
+    ====================================================================== -->
+    <header class="encabezadoPrincipal">
+        <div class="contenedorEncabezado">
+            <h1 class="logoTitulo">
+                <span class="logoIcono">🎓</span>
+                Hub Educativo Colombia
+            </h1>
+            <!-- Botón hamburguesa para móviles -->
+            <button class="botonMenu" id="botonMenu" aria-label="Abrir menú de navegación">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="navegacionPrincipal" id="navegacionPrincipal">
+                <a href="#/" class="enlaceNav activo" data-ruta="/">Inicio</a>
+                <a href="#/instituciones" class="enlaceNav" data-ruta="/instituciones">Instituciones</a>
+                <a href="#/programas" class="enlaceNav" data-ruta="/programas">Programas</a>
+                <a href="#/usuarios" class="enlaceNav" data-ruta="/usuarios">Usuarios</a>
+                <a href="#/buscar" class="enlaceNav" data-ruta="/buscar">Buscar</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         CONTENIDO PRINCIPAL
+         Este div es el contenedor donde el enrutador inyecta las vistas.
+         Cada cambio de ruta reemplaza el contenido de este elemento.
+    ====================================================================== -->
+    <main class="contenidoPrincipal" id="contenidoPrincipal">
+        <!-- El contenido se carga dinámicamente desde js/vistas.js -->
+    </main>
+
+    <!-- =====================================================================
+         PIE DE PÁGINA
+    ====================================================================== -->
+    <footer class="piePagina">
+        <p>&copy; 2026 Hub Educativo Colombia — Proyecto Integrador CESDE</p>
+        <p>Diana Zapata · Yuliana Chica · Samuel Zapata · Edwin Rios</p>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL GENÉRICO
+         Se reutiliza para formularios de crear/editar en toda la aplicación.
+    ====================================================================== -->
+    <div class="fondoModal" id="fondoModal">
+        <div class="contenidoModal" id="contenidoModal">
+            <button class="botonCerrarModal" id="botonCerrarModal">&times;</button>
+            <div id="cuerpoModal">
+                <!-- El contenido del modal se inyecta dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         SCRIPTS
+         Se cargan en orden de dependencia:
+         1. almacenamiento.js  → Capa de acceso a localStorage
+         2. modelos.js         → Lógica de negocio y validaciones
+         3. vistas.js          → Generación de HTML para cada sección
+         4. enrutador.js       → Manejo de rutas hash (#/)
+         5. app.js             → Inicialización y eventos globales
+    ====================================================================== -->
+    <script src="js/almacenamiento.js"></script>
+    <script src="js/modelos.js"></script>
+    <script src="js/vistas.js"></script>
+    <script src="js/enrutador.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
